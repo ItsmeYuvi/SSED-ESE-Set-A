@@ -51,7 +51,7 @@ foreach ($app in 'frontend','backend') {
 sum(rate(http_requests_total[5m]))
 ```
 
-[Query 2 result](evidence/query-2.png) shows cumulative requests per status since process start. The sample includes 40 successful reads or probes, one 201 and 36 controlled failures.
+[Query 2 result](evidence/query-2.png) shows cumulative requests per status since process start. The sample includes 40 HTTP 200 responses, one 201 and 36 controlled failures.
 
 ```promql
 sum by (status_code) (http_requests_total)
@@ -63,7 +63,7 @@ sum by (status_code) (http_requests_total)
 sum(rate(container_cpu_usage_seconds_total{namespace="bookstore", container!="", container!="POD"}[5m]))
 ```
 
-The [dashboard JSON](grafana/dashboard.json) narrows CPU to the backend container. With no kube-state-metrics installed, the availability panel uses up{job="backend"} to show successful Service scrapes. The [Kubernetes snapshot](evidence/kubernetes.txt) shows individual readiness and the bound PVC.
+The [dashboard exported from Grafana](evidence/dashboard-export.json) matches the [provisioned dashboard](grafana/dashboard.json) and narrows CPU to the backend container. With no kube-state-metrics installed, the availability panel uses up{job="backend"} to show successful Service scrapes. The [Kubernetes snapshot](evidence/kubernetes.txt) shows individual readiness and the bound PVC.
 
 ## Reproduce the alert
 

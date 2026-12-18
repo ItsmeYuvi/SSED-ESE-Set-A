@@ -28,4 +28,3 @@ function App() {
     <footer>React frontend · Node API · PostgreSQL</footer></main>;
 }
 createRoot(document.getElementById('root')).render(<App />);
-
