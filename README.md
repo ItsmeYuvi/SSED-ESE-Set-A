@@ -26,7 +26,7 @@ Keep the cluster and forward processes running. The script prints process IDs to
 | [Bookstore](http://127.0.0.1:18080) | Open the [catalogue](evidence/catalogue.png), select Place demo order and expect [HTTP 201](evidence/order.txt). The frontend also exposes NodePort 30080 on the node. |
 | [API health](http://127.0.0.1:13001/health) and [metrics](http://127.0.0.1:13001/metrics) | Check status and [request counters](evidence/metrics.txt). |
 | [Prometheus targets](http://127.0.0.1:19090/targets) | Check [both targets](evidence/targets.png) for UP. |
-| [Grafana](http://127.0.0.1:13000/d/bookstore/online-bookstore-monitoring) | Sign in locally with admin / admin on first use. Inspect [four panels](evidence/dashboard.png) and the [alert rule](http://127.0.0.1:13000/alerting/grafana/bookstore-errors/view). |
+| [Grafana](http://127.0.0.1:13000/d/bookstore/online-bookstore-monitoring) | Sign in with the local Grafana administrator account. Inspect [four panels](evidence/dashboard.png) and the [alert rule](http://127.0.0.1:13000/alerting/grafana/bookstore-errors/view). |
 
 These URLs require local forwards. The database Secret contains disposable lab credentials. Replace them before first deployment outside the lab. The local kubelet scrape skips certificate verification for Kind. Use trusted serving certificates in shared environments. Only PostgreSQL data persists across pod replacement. Monitoring configuration is reprovisioned from files.
 
@@ -90,3 +90,9 @@ Invoke-RestMethod http://127.0.0.1:18382/api/books
 docker compose -p $project -f compose.verify.yaml down -v
 ./verify-persistence.ps1
 ```
+
+## Final screenshot record
+
+The [final captures](evidence/final/) show the live Docker and Kind inventory, resource configuration, HTTP checks, registry tags, Grafana connection and recovered alert, fork, commits and PR. The term-* images are xterm.js captures of PowerShell commands and their output. Timestamps, ages and counters vary between verification runs. The pull request capture predates publication of the final document.
+
+For a single-file submission, download the PDF and use its attachments panel for the project archive, README and dashboard export. The report also links to the corresponding source snapshot on GitHub. The archive excludes the report itself.
