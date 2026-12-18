@@ -2,7 +2,7 @@
 
 **YUVRAJ SINGH** · University roll number **2400291520290** · UID **202401100300291**
 
-[Question paper](EXAM.md) · [Fork](https://github.com/ItsmeYuvi/SSED-ESE-Set-A/tree/codex/bookstore) · [Deployment evidence](evidence/)
+[Submission report (PDF)](SSED-Set-A-Report-202401100300291.pdf) · [Question paper](EXAM.md) · [Fork](https://github.com/ItsmeYuvi/SSED-ESE-Set-A/tree/codex/bookstore) · [Deployment evidence](evidence/)
 
 The React client calls the same origin. Nginx sends /api/ to backend:3000, and Express connects to postgres:5432 through DATABASE_URL. PostgreSQL stores data on the books PVC. Demo orders return a confirmation without writing an order record.
 
