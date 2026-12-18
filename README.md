@@ -72,3 +72,21 @@ The [dashboard exported from Grafana](evidence/dashboard-export.json) matches th
 The [rule](grafana/alert.yaml) evaluates every 10 seconds. A one-minute 5xx percentage above 5 must persist for two minutes. It requires at least 30 estimated requests in the window and returns zero at low traffic. This threshold exceeds normal idle probe and scrape traffic in this deployment.
 
 Run `./test-alert.ps1` only on this disposable cluster. It submits an invalid numeric price for 190 seconds. PostgreSQL rejects each insert and the supplied error handler returns 500. Watch [Pending](evidence/pending.png), [Firing](evidence/alert.png) and the [condition](evidence/rule.png). After traffic stops the window clears and the rule returns to [Normal](evidence/inactive.json). No external notification is configured.
+
+## Supplemental verification
+
+The report includes two independent checks made after the main deployment. Both use the same application images.
+
+- [Compose smoke test](compose.verify.yaml) uses a separate database and loopback port 18382. See the [browser response](evidence/compose-check.json) and [screenshot](evidence/compose.png).
+- [Storage verification](verify-persistence.ps1) creates a temporary namespace in kind-bookstore, adds a distinct third book, replaces only that test database pod and checks the row and volume identities after recovery. The script removes its temporary namespace and writes a uniquely named JSON record under evidence. The [recorded run](evidence/bookstore-check-92d7b5a8.json) includes the API restart count.
+
+Run these commands in PowerShell 7.4+ from the repository root. Use a fresh Compose project name. The cleanup command removes only the temporary Compose test stack and its volumes.
+
+```powershell
+$env:LAB_PASSWORD = [guid]::NewGuid().ToString('N')
+$project = 'check-' + [guid]::NewGuid().ToString('N').Substring(0,8)
+docker compose -p $project -f compose.verify.yaml up -d --wait
+Invoke-RestMethod http://127.0.0.1:18382/api/books
+docker compose -p $project -f compose.verify.yaml down -v
+./verify-persistence.ps1
+```
